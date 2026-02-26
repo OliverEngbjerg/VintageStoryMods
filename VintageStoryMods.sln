@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CakeBuild", "CakeBuild\CakeBuild.csproj", "{D5AB6F32-AA04-4ECF-886C-3F7B963F7AE0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestMod", "TestMod\TestMod.csproj", "{AEF8A89D-0CDE-4245-9CB7-9BB6FCA9DCCB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D5AB6F32-AA04-4ECF-886C-3F7B963F7AE0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5AB6F32-AA04-4ECF-886C-3F7B963F7AE0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5AB6F32-AA04-4ECF-886C-3F7B963F7AE0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5AB6F32-AA04-4ECF-886C-3F7B963F7AE0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AEF8A89D-0CDE-4245-9CB7-9BB6FCA9DCCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEF8A89D-0CDE-4245-9CB7-9BB6FCA9DCCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEF8A89D-0CDE-4245-9CB7-9BB6FCA9DCCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEF8A89D-0CDE-4245-9CB7-9BB6FCA9DCCB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

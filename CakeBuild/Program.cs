@@ -58,7 +58,7 @@ public sealed class ValidateJsonTask : FrostingTask<BuildContext>
             return;
         }
 
-        var jsonFiles = context.GetFiles($"../{BuildContext.ProjectName}/assets/**/*.json");
+        var jsonFiles = context.GetFiles($"../{context.ProjectName}/assets/**/*.json");
         foreach (var file in jsonFiles)
         {
             try
@@ -81,14 +81,14 @@ public sealed class BuildTask : FrostingTask<BuildContext>
 {
     public override void Run(BuildContext context)
     {
-        context.DotNetClean($"../{BuildContext.ProjectName}/{BuildContext.ProjectName}.csproj",
+        context.DotNetClean($"../{context.ProjectName}/{context.ProjectName}.csproj",
             new DotNetCleanSettings
             {
                 Configuration = context.BuildConfiguration
             });
 
 
-        context.DotNetPublish($"../{BuildContext.ProjectName}/{BuildContext.ProjectName}.csproj",
+        context.DotNetPublish($"../{context.ProjectName}/{context.ProjectName}.csproj",
             new DotNetPublishSettings
             {
                 Configuration = context.BuildConfiguration
@@ -105,17 +105,17 @@ public sealed class PackageTask : FrostingTask<BuildContext>
         context.EnsureDirectoryExists("../Releases");
         // context.CleanDirectory("../Releases");
         context.EnsureDirectoryExists($"../Releases/{context.Name}");
-        context.CopyFiles($"../{BuildContext.ProjectName}/bin/{context.BuildConfiguration}/Mods/mod/publish/*",
+        context.CopyFiles($"../{context.ProjectName}/bin/{context.BuildConfiguration}/Mods/mod/publish/*",
             $"../Releases/{context.Name}");
-        if (context.DirectoryExists($"../{BuildContext.ProjectName}/assets"))
+        if (context.DirectoryExists($"../{context.ProjectName}/assets"))
         {
-            context.CopyDirectory($"../{BuildContext.ProjectName}/assets", $"../Releases/{context.Name}/assets");
+            context.CopyDirectory($"../{context.ProjectName}/assets", $"../Releases/{context.Name}/assets");
         }
 
-        context.CopyFile($"../{BuildContext.ProjectName}/modinfo.json", $"../Releases/{context.Name}/modinfo.json");
-        if (context.FileExists($"../{BuildContext.ProjectName}/modicon.png"))
+        context.CopyFile($"../{context.ProjectName}/modinfo.json", $"../Releases/{context.Name}/modinfo.json");
+        if (context.FileExists($"../{context.ProjectName}/modicon.png"))
         {
-            context.CopyFile($"../{BuildContext.ProjectName}/modicon.png", $"../Releases/{context.Name}/modicon.png");
+            context.CopyFile($"../{context.ProjectName}/modicon.png", $"../Releases/{context.Name}/modicon.png");
         }
 
         context.Zip($"../Releases/{context.Name}", $"../Releases/{context.Name}_{context.Version}.zip");
